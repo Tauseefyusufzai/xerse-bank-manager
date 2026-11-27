@@ -9,6 +9,7 @@ import 'screens/transactions_screen.dart';
 import 'screens/sheet_viewer_screen.dart';
 import 'screens/about_screen.dart';
 import 'services/spreadsheet_service.dart';
+import 'services/widget_sync_service.dart';
 import 'widgets/add_transaction_modal.dart';
 
 // Background Receiver (runs even when the app is minimized or phone locked)
@@ -89,15 +90,26 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     super.initState();
     _loadStoredData();
     _initSmsListener();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      WidgetSyncService.initActionHandler(
+        onAddTransactionRequested: () {
+          if (mounted) {
+            _openAddTransactionModal();
+          }
+        },
+      );
+    });
   }
 
   Future<void> _loadStoredData() async {
     final list = await StorageService.loadTransactions();
     final deleted = await StorageService.loadDeletedTransactions();
+    if (!mounted) return;
     setState(() {
       _transactions = list;
       _deletedTransactions = deleted;
     });
+    await WidgetSyncService.syncFromTransactions(list);
   }
 
   void _initSmsListener() async {

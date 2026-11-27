@@ -1,0 +1,5 @@
+<resources>
+    <string name="widget_description">View Today, Monthly, or Overall Expense, Income, and Net Flow on your home screen with 1-tap + Add.</string>
+    <string name="widget_desc_4x1">Compact 4×1 bar showing Today / Monthly / Overall spend, income, and quick + Add button.</string>
+    <string name="widget_desc_2x2">Square 2×2 tile showing Today / Monthly / Overall spend, net flow, and + Add shortcut.</string>
+</resources>

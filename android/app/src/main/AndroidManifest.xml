@@ -44,6 +44,42 @@
                 <action android:name="android.provider.Telephony.SMS_RECEIVED"/>
             </intent-filter>
         </receiver>
+        <receiver
+            android:name=".BankWidgetProvider"
+            android:label="Bank Manager (4×2 Card)"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.example.bank_tracker.ACTION_CYCLE_PERIOD" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/bank_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".BankWidgetBarProvider"
+            android:label="Bank Manager (4×1 Bar)"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.example.bank_tracker.ACTION_CYCLE_PERIOD" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/bank_widget_info_4x1" />
+        </receiver>
+        <receiver
+            android:name=".BankWidgetSquareProvider"
+            android:label="Bank Manager (2×2 Tile)"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.example.bank_tracker.ACTION_CYCLE_PERIOD" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/bank_widget_info_2x2" />
+        </receiver>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

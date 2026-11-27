@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/transaction.dart';
+import 'widget_sync_service.dart';
 
 class StorageService {
   static const String _transactionsKey = 'saved_bank_transactions';
@@ -40,6 +41,7 @@ class StorageService {
       final prefs = await SharedPreferences.getInstance();
       final jsonStringList = transactions.map((t) => jsonEncode(t.toJson())).toList();
       await prefs.setStringList(_transactionsKey, jsonStringList);
+      await WidgetSyncService.syncFromTransactions(transactions);
     } catch (_) {}
   }
 
